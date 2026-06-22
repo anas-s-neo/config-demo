@@ -1,0 +1,13 @@
+server:
+  port: 9090
+
+spring:
+  application:
+    name: config-ui
+
+config:
+  server:
+    url: http://localhost:8888
+  clients:
+    sample-client:
+      url: http://localhost:8080/actuator # FIXED: Pointing to the client on 8080

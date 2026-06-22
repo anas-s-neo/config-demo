@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Config UI</title>
+</head>
+<body>
+<h1>Configuration Viewer</h1>
+<h2>Application: <span th:text="${appName}">client-app</span></h2>
+<h3>Profile: <span th:text="${profile}">default</span></h3>
+<pre th:text="${configContent}">...</pre>
+<form th:action="@{/refresh/{appName}(appName=${appName})}" method="post">
+    <button type="submit">Refresh Config</button>
+</form>
+</body>
+</html>
