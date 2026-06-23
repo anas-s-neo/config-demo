@@ -2,12 +2,17 @@ server:
   port: 8080 # This is the port *inside* the container container context
 
 spring:
+  rabbitmq:
+    host: rmq-broker
+    port: 5672
   application:
     name: client-app
   config:
     # Use the container name 'config-server' instead of localhost
     import: "optional:configserver:http://config-server:8888"
   cloud:
+    bus:
+      enabled: true
     config:
       fail-fast: true
       name: client-app
@@ -22,7 +27,8 @@ spring:
           id: ${spring.application.name}:${random.value}
 #          service-base-url: http://localhost:${server.port}
 #          management-base-url: http://localhost:${server.port}
-          prefer-ip: true
+        #  prefer-ip: true
+          prefer-ip: false
 
 management:
   endpoints:
