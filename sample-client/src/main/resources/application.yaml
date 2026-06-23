@@ -10,6 +10,8 @@ spring:
   cloud:
     config:
       fail-fast: true
+      name: client-app
+      uri: http://config-server:8888
   boot:
     admin:
       client:
@@ -18,9 +20,19 @@ spring:
         instance:
           # CRITICAL: Ensures Spring Boot Admin shows 3 distinct instances
           id: ${spring.application.name}:${random.value}
+#          service-base-url: http://localhost:${server.port}
+#          management-base-url: http://localhost:${server.port}
+          prefer-ip: true
 
 management:
   endpoints:
     web:
       exposure:
-        include: "refresh,info,health"
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+    env:
+      show-values: always
+    configprops:
+      show-values: always

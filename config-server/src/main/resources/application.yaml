@@ -11,4 +11,4 @@ spring:
       enabled: false
       server:
         native:
-          search-locations: "file:/projects/config"
+          search-locations: "file:/app/src/main/resources/config"
